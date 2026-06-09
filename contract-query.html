@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>航材租赁系统 - 合同查询</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  </head>
+  <body class="dashboard-body">
+    <!-- ===== 顶部导航 ===== -->
+    <header class="dash-header">
+      <div class="dash-header-inner">
+        <div class="dash-logo">
+          <span>✈️</span>
+          <h2>航材租赁系统</h2>
+        </div>
+        <div class="dash-user">
+          <span class="dash-user-icon">👤</span>
+          <span id="displayUser">用户</span>
+          <a href="dashboard.html" class="dash-back">返回</a>
+          <a href="index.html" class="dash-logout">退出</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== 查询页面主内容 ===== -->
+    <main class="query-main">
+      <div class="query-page-title">
+        <h1>🔍 合同查询</h1>
+        <p>输入查询条件搜索租赁合同，支持模糊匹配</p>
+      </div>
+
+      <!-- 查询条件区域 -->
+      <section class="query-section">
+        <div class="section-title collapsible-header" id="queryToggle">
+          <span class="section-icon">🔎</span>
+          <h2>查询条件</h2>
+          <span class="collapse-arrow">▼</span>
+        </div>
+        <div class="query-form collapse-body" id="queryFormBody">
+          <div class="form-row">
+            <div class="form-field">
+              <label>件号</label>
+              <input type="text" id="qPartNo" placeholder="输入件号" />
+            </div>
+            <div class="form-field">
+              <label>合同号</label>
+              <input type="text" id="qContractNo" placeholder="输入合同号" />
+            </div>
+            <div class="form-field">
+              <label>创建日期(起)</label>
+              <input type="date" id="qCreateDateFrom" />
+            </div>
+            <div class="form-field">
+              <label>创建日期(止)</label>
+              <input type="date" id="qCreateDateTo" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label>合同日期(起)</label>
+              <input type="date" id="qContractDateFrom" />
+            </div>
+            <div class="form-field">
+              <label>合同日期(止)</label>
+              <input type="date" id="qContractDateTo" />
+            </div>
+            <div class="form-field">
+              <label>供方代码</label>
+              <input
+                type="text"
+                id="qSupplierCode"
+                placeholder="输入供方代码"
+              />
+            </div>
+            <div class="form-field">
+              <label>需方代码</label>
+              <input type="text" id="qDemandCode" placeholder="输入需方代码" />
+            </div>
+          </div>
+          <div class="query-actions">
+            <button class="btn btn-primary" id="btnQuery">查 询</button>
+            <button class="btn btn-secondary" id="btnReset">重 置</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 查询结果区域 -->
+      <section class="query-section result-section">
+        <div class="section-title">
+          <span class="section-icon">📋</span>
+          <h2>查询结果</h2>
+          <span class="result-count" id="resultCount">共 0 条记录</span>
+          <button
+            class="btn btn-export"
+            id="btnExport"
+            title="导出到Excel"
+            style="display: none"
+          >
+            📥 导出Excel
+          </button>
+        </div>
+        <div class="table-wrapper">
+          <table class="query-table" id="resultTable">
+            <thead>
+              <tr>
+                <th data-column="ZHTNO" class="sortable">
+                  合同号 <span class="sort-indicator"></span>
+                </th>
+                <th data-column="MATNR" class="sortable">
+                  件号 <span class="sort-indicator"></span>
+                </th>
+                <th data-column="MAKTX" class="sortable">
+                  件号名称 <span class="sort-indicator"></span>
+                </th>
+                <th data-column="ZZJTYP" class="sortable">
+                  证件类型 <span class="sort-indicator"></span>
+                </th>
+                <th data-column="ZHTDAT" class="sortable">
+                  合同日期 <span class="sort-indicator"></span>
+                </th>
+                <th data-column="SERNR" class="sortable">
+                  序号 <span class="sort-indicator"></span>
+                </th>
+                <th data-column="LIFNR" class="sortable">
+                  供方代码 <span class="sort-indicator"></span>
+                </th>
+                <th data-column="ZGFHT" class="sortable">
+                  供方合同号 <span class="sort-indicator"></span>
+                </th>
+                <th data-column="ZGFSTA" class="sortable">
+                  供方状态 <span class="sort-indicator"></span>
+                </th>
+                <th data-column="KUNNR" class="sortable">
+                  需方代码 <span class="sort-indicator"></span>
+                </th>
+                <th data-column="ZXFHT" class="sortable">
+                  需方合同号 <span class="sort-indicator"></span>
+                </th>
+                <th data-column="ZXFSTA" class="sortable">
+                  需方状态 <span class="sort-indicator"></span>
+                </th>
+                <th data-column="MENGE" class="sortable">
+                  数量 <span class="sort-indicator"></span>
+                </th>
+                <th data-column="ZHTYP" class="sortable">
+                  合同类型 <span class="sort-indicator"></span>
+                </th>
+                <th data-column="ZXFZGJ" class="sortable">
+                  需方暂估价 <span class="sort-indicator"></span>
+                </th>
+                <th data-column="ZXFQRJ" class="sortable">
+                  需方确认价 <span class="sort-indicator"></span>
+                </th>
+                <th data-column="ZYGZJ" class="sortable">
+                  需方暂估承租金 <span class="sort-indicator"></span>
+                </th>
+                <th data-column="ZZEJ" class="sortable">
+                  应收总额 <span class="sort-indicator"></span>
+                </th>
+                <th data-column="ZXFDATS" class="sortable">
+                  承租天数 <span class="sort-indicator"></span>
+                </th>
+              </tr>
+              <tr class="filter-row">
+                <td>
+                  <input
+                    type="text"
+                    data-filter="ZHTNO"
+                    placeholder="筛选合同号"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="text"
+                    data-filter="MATNR"
+                    placeholder="筛选件号"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="text"
+                    data-filter="MAKTX"
+                    placeholder="筛选名称"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="text"
+                    data-filter="ZZJTYP"
+                    placeholder="筛选类型"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="text"
+                    data-filter="ZHTDAT"
+                    placeholder="筛选日期"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="text"
+                    data-filter="SERNR"
+                    placeholder="筛选序号"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="text"
+                    data-filter="LIFNR"
+                    placeholder="筛选供方"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="text"
+                    data-filter="ZGFHT"
+                    placeholder="筛选供方合同号"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="text"
+                    data-filter="ZGFSTA"
+                    placeholder="筛选供方状态"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="text"
+                    data-filter="KUNNR"
+                    placeholder="筛选需方"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="text"
+                    data-filter="ZXFHT"
+                    placeholder="筛选需方合同号"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="text"
+                    data-filter="ZXFSTA"
+                    placeholder="筛选需方状态"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="text"
+                    data-filter="MENGE"
+                    placeholder="筛选数量"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="text"
+                    data-filter="ZHTYP"
+                    placeholder="筛选类型"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="text"
+                    data-filter="ZXFZGJ"
+                    placeholder="筛选暂估价"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="text"
+                    data-filter="ZXFQRJ"
+                    placeholder="筛选确认价"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="text"
+                    data-filter="ZYGZJ"
+                    placeholder="筛选承租金"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="text"
+                    data-filter="ZZEJ"
+                    placeholder="筛选总额"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="text"
+                    data-filter="ZXFDATS"
+                    placeholder="筛选天数"
+                  />
+                </td>
+              </tr>
+            </thead>
+            <tbody id="resultBody">
+              <tr>
+                <td colspan="19" class="empty-row">
+                  暂无数据，请输入条件后点击查询
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- 分页控件 -->
+        <div class="pagination" id="pagination" style="display: none">
+          <button class="page-btn" id="pageFirst" disabled>« 首页</button>
+          <button class="page-btn" id="pagePrev" disabled>‹ 上一页</button>
+          <div class="page-numbers" id="pageNumbers"></div>
+          <button class="page-btn" id="pageNext" disabled>下一页 ›</button>
+          <button class="page-btn" id="pageLast" disabled>末页 »</button>
+          <span class="page-info" id="pageInfo"></span>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== 底部 ===== -->
+    <footer class="dash-footer">&copy; 2025 航材租赁系统 v1.0</footer>
+
+    <script src="js/app.js"></script>
+    <script>
+      // ============================================================
+      //  合同查询页面逻辑
+      // ============================================================
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const btnQuery = document.getElementById("btnQuery");
+        const btnReset = document.getElementById("btnReset");
+        const resultBody = document.getElementById("resultBody");
+        const resultCount = document.getElementById("resultCount");
+        const pagination = document.getElementById("pagination");
+        const pageFirst = document.getElementById("pageFirst");
+        const pagePrev = document.getElementById("pagePrev");
+        const pageNext = document.getElementById("pageNext");
+        const pageLast = document.getElementById("pageLast");
+        const pageNumbers = document.getElementById("pageNumbers");
+        const pageInfo = document.getElementById("pageInfo");
+        const queryToggle = document.getElementById("queryToggle");
+        const queryFormBody = document.getElementById("queryFormBody");
+
+        // ====== 折叠查询条件 ======
+        queryToggle.addEventListener("click", function () {
+          queryFormBody.classList.toggle("hidden");
+          queryToggle
+            .querySelector(".collapse-arrow")
+            .classList.toggle("collapsed");
+        });
+
+        // ====== 分页状态 ======
+        let PAGE_SIZE = calcPageSize();
+        let allData = [];
+        let filteredData = [];
+        let currentPage = 1;
+        let totalPages = 0;
+        let sortState = { column: null, direction: "none" }; // 'asc' | 'desc' | 'none'
+        let filterState = {};
+
+        // ====== 动态计算每页行数 ======
+        function calcPageSize() {
+          const section = document.querySelector(".result-section");
+          if (!section) return 10;
+          // 获取结果区域可用高度
+          const sectionRect = section.getBoundingClientRect();
+          const availHeight = window.innerHeight - sectionRect.top - 40; // 底部留40px余量
+          if (availHeight < 200) return 5;
+
+          // 固定元素高度：标题约42px + 分页约70px + 表格wrapper padding/margin约30px = ~142px
+          const fixedHeight = 142;
+          const rowHeight = 37; // 每行约37px (td padding 8px*2 + 字体行高 ~21px)
+          const rowsPerPage = Math.floor(
+            (availHeight - fixedHeight) / rowHeight,
+          );
+          return Math.max(5, Math.min(rowsPerPage, 50));
+        }
+
+        // ====== 窗口resize时重新计算分页 ======
+        let resizeTimer;
+        window.addEventListener("resize", function () {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(function () {
+            const newSize = calcPageSize();
+            if (newSize !== PAGE_SIZE && filteredData.length > 0) {
+              PAGE_SIZE = newSize;
+              currentPage = 1;
+              totalPages = Math.ceil(filteredData.length / PAGE_SIZE);
+              renderPage(currentPage);
+              renderPagination();
+            } else {
+              PAGE_SIZE = newSize;
+            }
+          }, 300);
+        });
+
+        // ====== 查询 ======
+        btnQuery.addEventListener("click", function () {
+          const params = {
+            partNo: document.getElementById("qPartNo").value.trim(),
+            contractNo: document.getElementById("qContractNo").value.trim(),
+            createDateFrom: document.getElementById("qCreateDateFrom").value,
+            createDateTo: document.getElementById("qCreateDateTo").value,
+            contractDateFrom:
+              document.getElementById("qContractDateFrom").value,
+            contractDateTo: document.getElementById("qContractDateTo").value,
+            supplierCode: document.getElementById("qSupplierCode").value.trim(),
+            demandCode: document.getElementById("qDemandCode").value.trim(),
+          };
+
+          const queryStr = Object.entries(params)
+            .filter(([_, v]) => v !== "")
+            .map(([k, v]) => k + "=" + encodeURIComponent(v))
+            .join("&");
+
+          const url =
+            "http://127.0.0.1:3000/api/contract/query" +
+            (queryStr ? "?" + queryStr : "");
+
+          resultBody.innerHTML =
+            '<tr><td colspan="19" class="empty-row">查询中...</td>';
+          pagination.style.display = "none";
+
+          fetch(url)
+            .then((res) => res.json())
+            .then((data) => {
+              if (data.success && data.data.length > 0) {
+                allData = data.data;
+                filteredData = [...allData];
+                sortState = { column: null, direction: "none" };
+                filterState = {};
+                currentPage = 1;
+                totalPages = Math.ceil(filteredData.length / PAGE_SIZE);
+                applyFilters();
+                renderPage(currentPage);
+                renderPagination();
+                pagination.style.display = "flex";
+                document.getElementById("btnExport").style.display =
+                  "inline-block";
+                // 清空筛选输入框
+                document
+                  .querySelectorAll(".filter-row input")
+                  .forEach((inp) => (inp.value = ""));
+              } else {
+                allData = [];
+                currentPage = 1;
+                totalPages = 0;
+                resultBody.innerHTML =
+                  '<tr><td colspan="19" class="empty-row">未找到匹配的记录</td>';
+                resultCount.textContent = "共 0 条记录";
+                pagination.style.display = "none";
+              }
+            })
+            .catch((err) => {
+              console.error("查询失败:", err);
+              resultBody.innerHTML =
+                '<tr><td colspan="19" class="empty-row">查询出错：' +
+                err.message +
+                "</td>";
+              pagination.style.display = "none";
+            });
+        });
+
+        // ====== 重置 ======
+        btnReset.addEventListener("click", function () {
+          document
+            .querySelectorAll(".query-form input")
+            .forEach((inp) => (inp.value = ""));
+          allData = [];
+          currentPage = 1;
+          totalPages = 0;
+          resultBody.innerHTML =
+            '<tr><td colspan="19" class="empty-row">暂无数据，请输入条件后点击查询</td>';
+          resultCount.textContent = "共 0 条记录";
+          pagination.style.display = "none";
+        });
+
+        // ====== 回车键触发查询 ======
+        document.querySelectorAll(".query-form input").forEach((inp) => {
+          inp.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") btnQuery.click();
+          });
+        });
+
+        // ====== 上一页 / 下一页 ======
+        pagePrev.addEventListener("click", function () {
+          if (currentPage > 1) {
+            currentPage--;
+            renderPage(currentPage);
+            renderPagination();
+          }
+        });
+
+        pageNext.addEventListener("click", function () {
+          if (currentPage < totalPages) {
+            currentPage++;
+            renderPage(currentPage);
+            renderPagination();
+          }
+        });
+
+        // ====== 首页 / 末页 ======
+        pageFirst.addEventListener("click", function () {
+          if (currentPage !== 1) {
+            currentPage = 1;
+            renderPage(currentPage);
+            renderPagination();
+          }
+        });
+
+        pageLast.addEventListener("click", function () {
+          if (currentPage !== totalPages) {
+            currentPage = totalPages;
+            renderPage(currentPage);
+            renderPagination();
+          }
+        });
+
+        // ====== 应用筛选 ======
+        function applyFilters() {
+          filteredData = allData.filter(function (row) {
+            for (var col in filterState) {
+              var filterVal = filterState[col].toLowerCase();
+              if (!filterVal) continue;
+              var rowVal = (row[col] || "").toString().toLowerCase();
+              if (rowVal.indexOf(filterVal) === -1) return false;
+            }
+            return true;
+          });
+          totalPages = Math.ceil(filteredData.length / PAGE_SIZE);
+          if (currentPage > totalPages) currentPage = Math.max(1, totalPages);
+          updateResultCount();
+        }
+
+        // ====== 更新记录数显示 ======
+        function updateResultCount() {
+          var filterActive = Object.keys(filterState).length > 0;
+          if (filterActive) {
+            resultCount.textContent =
+              "共 " +
+              allData.length +
+              " 条记录（筛选后 " +
+              filteredData.length +
+              " 条）";
+          } else {
+            resultCount.textContent = "共 " + allData.length + " 条记录";
+          }
+        }
+
+        // ====== 排序数据 ======
+        function applySort(data) {
+          if (!sortState.column || sortState.direction === "none") {
+            return data;
+          }
+          var col = sortState.column;
+          var dir = sortState.direction === "asc" ? 1 : -1;
+          return data.slice().sort(function (a, b) {
+            var va = a[col],
+              vb = b[col];
+            // 处理数字列
+            var na = parseFloat(va),
+              nb = parseFloat(vb);
+            if (!isNaN(na) && !isNaN(nb)) {
+              return (na - nb) * dir;
+            }
+            // 处理日期（YYYYMMDD 或 YYYY-MM-DD）
+            if (
+              typeof va === "string" &&
+              typeof vb === "string" &&
+              /^\d{4}[-]?\d{2}[-]?\d{2}$/.test(va)
+            ) {
+              return va.localeCompare(vb) * dir;
+            }
+            // 字符串比较
+            va = (va || "").toString();
+            vb = (vb || "").toString();
+            return va.localeCompare(vb, "zh-CN") * dir;
+          });
+        }
+
+        // ====== 渲染指定页（含排序和筛选） ======
+        function renderPage(page) {
+          var sorted = applySort(filteredData);
+          var start = (page - 1) * PAGE_SIZE;
+          var end = Math.min(start + PAGE_SIZE, sorted.length);
+          var pageRows = sorted.slice(start, end);
+
+          var html = "";
+          pageRows.forEach(function (row) {
+            html += "<tr>";
+            html += "<td>" + escapeHtml(row.ZHTNO || "") + "</td>";
+            html += "<td>" + escapeHtml(row.MATNR || "") + "</td>";
+            html += "<td>" + escapeHtml(row.MAKTX || "") + "</td>";
+            html += "<td>" + escapeHtml(row.ZZJTYP || "") + "</td>";
+            html += "<td>" + (row.ZHTDAT || "") + "</td>";
+            html += "<td>" + escapeHtml(row.SERNR || "") + "</td>";
+            html += "<td>" + escapeHtml(row.LIFNR || "") + "</td>";
+            html += "<td>" + escapeHtml(row.ZGFHT || "") + "</td>";
+            html += "<td>" + escapeHtml(row.ZGFSTA || "") + "</td>";
+            html += "<td>" + escapeHtml(row.KUNNR || "") + "</td>";
+            html += "<td>" + escapeHtml(row.ZXFHT || "") + "</td>";
+            html += "<td>" + escapeHtml(row.ZXFSTA || "") + "</td>";
+            html += '<td class="col-number">' + formatNum(row.MENGE) + "</td>";
+            html += "<td>" + escapeHtml(row.ZHTYP || "") + "</td>";
+            html += '<td class="col-number">' + formatNum(row.ZXFZGJ) + "</td>";
+            html += '<td class="col-number">' + formatNum(row.ZXFQRJ) + "</td>";
+            html += '<td class="col-number">' + formatNum(row.ZYGZJ) + "</td>";
+            html += '<td class="col-number">' + formatNum(row.ZZEJ) + "</td>";
+            html += "<td>" + escapeHtml(row.ZXFDATS || "") + "</td>";
+            html += "</tr>";
+          });
+          if (html === "") {
+            html =
+              '<tr><td colspan="19" class="empty-row">未找到匹配的记录</td>';
+          }
+          resultBody.innerHTML = html;
+
+          // 为当前页的行绑定点击选中效果（事件委托）
+          if (!resultBody._selectBound) {
+            resultBody.addEventListener("click", function (e) {
+              var tr = e.target.closest("tr");
+              if (!tr) return;
+              // 跳过空数据行（empty-row）
+              if (tr.classList.contains("empty-row")) return;
+              // 移除其他行的选中状态
+              resultBody.querySelectorAll("tr.selected").forEach(function (r) {
+                r.classList.remove("selected");
+              });
+              // 选中当前行
+              tr.classList.add("selected");
+            });
+            resultBody._selectBound = true;
+          }
+        }
+
+        // ====== 更新排序指示器 ======
+        function updateSortIndicators() {
+          document
+            .querySelectorAll("#resultTable th.sortable .sort-indicator")
+            .forEach(function (el) {
+              var th = el.parentElement;
+              var col = th.dataset.column;
+              if (col === sortState.column) {
+                el.textContent =
+                  sortState.direction === "asc"
+                    ? " ▲"
+                    : sortState.direction === "desc"
+                      ? " ▼"
+                      : "";
+              } else {
+                el.textContent = "";
+              }
+            });
+        }
+
+        // ====== 点击表头排序 ======
+        document
+          .querySelectorAll("#resultTable th.sortable")
+          .forEach(function (th) {
+            th.addEventListener("click", function () {
+              var col = this.dataset.column;
+              if (sortState.column === col) {
+                // 循环: asc -> desc -> none
+                if (sortState.direction === "asc") sortState.direction = "desc";
+                else if (sortState.direction === "desc")
+                  sortState.direction = "none";
+                else sortState.direction = "asc";
+              } else {
+                sortState.column = col;
+                sortState.direction = "asc";
+              }
+              currentPage = 1;
+              renderPage(currentPage);
+              renderPagination();
+              updateSortIndicators();
+            });
+          });
+
+        // ====== 筛选输入 ======
+        document.querySelectorAll(".filter-row input").forEach(function (inp) {
+          inp.addEventListener("input", function () {
+            var col = this.dataset.filter;
+            var val = this.value.trim();
+            if (val) {
+              filterState[col] = val;
+            } else {
+              delete filterState[col];
+            }
+            currentPage = 1;
+            applyFilters();
+            renderPage(currentPage);
+            renderPagination();
+          });
+        });
+
+        // ====== 导出到Excel ======
+        document
+          .getElementById("btnExport")
+          .addEventListener("click", function () {
+            if (typeof XLSX === "undefined") {
+              alert("导出库未加载，请检查网络后刷新页面重试。");
+              return;
+            }
+            var exportData = applySort(filteredData);
+            if (exportData.length === 0) {
+              alert("没有数据可导出。");
+              return;
+            }
+
+            // 列映射：字段名 -> 中文标题
+            var colMap = [
+              { key: "ZHTNO", label: "合同号" },
+              { key: "MATNR", label: "件号" },
+              { key: "MAKTX", label: "件号名称" },
+              { key: "ZZJTYP", label: "证件类型" },
+              { key: "ZHTDAT", label: "合同日期" },
+              { key: "SERNR", label: "序号" },
+              { key: "LIFNR", label: "供方代码" },
+              { key: "ZGFHT", label: "供方合同号" },
+              { key: "ZGFSTA", label: "供方状态" },
+              { key: "KUNNR", label: "需方代码" },
+              { key: "ZXFHT", label: "需方合同号" },
+              { key: "ZXFSTA", label: "需方状态" },
+              { key: "MENGE", label: "数量" },
+              { key: "ZHTYP", label: "合同类型" },
+              { key: "ZXFZGJ", label: "需方暂估价" },
+              { key: "ZXFQRJ", label: "需方确认价" },
+              { key: "ZYGZJ", label: "需方暂估承租金" },
+              { key: "ZZEJ", label: "应收总额" },
+              { key: "ZXFDATS", label: "承租天数" },
+            ];
+
+            // 构建二维数组
+            var wsData = [
+              colMap.map(function (c) {
+                return c.label;
+              }),
+            ];
+            exportData.forEach(function (row) {
+              var arr = colMap.map(function (c) {
+                var val = row[c.key];
+                if (val === null || val === undefined) return "";
+                return val.toString();
+              });
+              wsData.push(arr);
+            });
+
+            var wb = XLSX.utils.book_new();
+            var ws = XLSX.utils.aoa_to_sheet(wsData);
+            XLSX.utils.book_append_sheet(wb, ws, "合同数据");
+            XLSX.writeFile(
+              wb,
+              "合同查询结果_" + new Date().toISOString().slice(0, 10) + ".xlsx",
+            );
+          });
+
+        // ====== 渲染分页按钮 ======
+        function renderPagination() {
+          // 更新上一页/下一页/首页/末页状态
+          pagePrev.disabled = currentPage <= 1;
+          pageNext.disabled = currentPage >= totalPages;
+          pageFirst.disabled = currentPage <= 1;
+          pageLast.disabled = currentPage >= totalPages;
+
+          // 生成页码按钮
+          let html = "";
+          const maxVisible = 7; // 最多显示7个页码按钮
+          let startPage, endPage;
+
+          if (totalPages <= maxVisible) {
+            startPage = 1;
+            endPage = totalPages;
+          } else {
+            const half = Math.floor(maxVisible / 2);
+            if (currentPage <= half + 1) {
+              startPage = 1;
+              endPage = maxVisible;
+            } else if (currentPage >= totalPages - half) {
+              startPage = totalPages - maxVisible + 1;
+              endPage = totalPages;
+            } else {
+              startPage = currentPage - half;
+              endPage = currentPage + half;
+            }
+          }
+
+          for (let i = startPage; i <= endPage; i++) {
+            html +=
+              '<button class="page-num' +
+              (i === currentPage ? " active" : "") +
+              '" data-page="' +
+              i +
+              '">' +
+              i +
+              "</button>";
+          }
+          pageNumbers.innerHTML = html;
+
+          // 绑定页码点击事件
+          pageNumbers.querySelectorAll(".page-num").forEach((btn) => {
+            btn.addEventListener("click", function () {
+              const page = parseInt(this.dataset.page);
+              if (page !== currentPage) {
+                currentPage = page;
+                renderPage(currentPage);
+                renderPagination();
+              }
+            });
+          });
+
+          // 更新信息
+          pageInfo.textContent =
+            "第 " + currentPage + " / " + totalPages + " 页";
+        }
+
+        function escapeHtml(str) {
+          if (!str) return "";
+          const div = document.createElement("div");
+          div.textContent = str;
+          return div.innerHTML;
+        }
+
+        function formatNum(val) {
+          if (val === null || val === undefined || val === "") return "";
+          const n = parseFloat(val);
+          return isNaN(n)
+            ? val
+            : n.toLocaleString("zh-CN", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              });
+        }
+      });
+    </script>
+  </body>
+</html>

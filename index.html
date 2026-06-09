@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>航材租赁系统 - 登录</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- 背景层 -->
+    <div class="bg-layer"></div>
+
+    <!-- 主容器 -->
+    <div class="container">
+        <div class="login-card">
+
+            <!-- 标题 -->
+            <div class="logo-area">
+                <span class="icon">✈️</span>
+                <h1>航材租赁系统</h1>
+                <p>Aircraft Material Leasing System</p>
+            </div>
+
+            <!-- 表单 -->
+            <form id="loginForm" autocomplete="off">
+                <!-- 账号 -->
+                <div class="form-group">
+                    <label for="username">账号</label>
+                    <div class="input-wrap">
+                        <span class="icon-left">👤</span>
+                        <input type="text" id="username" placeholder="请输入账号" autofocus />
+                    </div>
+                </div>
+
+                <!-- 密码 -->
+                <div class="form-group">
+                    <label for="password">密码</label>
+                    <div class="input-wrap">
+                        <span class="icon-left">🔒</span>
+                        <input type="password" id="password" placeholder="请输入密码" />
+                    </div>
+                </div>
+
+                <!-- 动态验证码 -->
+                <div class="form-group">
+                    <label for="captchaInput">验证码</label>
+                    <div class="captcha-row">
+                        <div class="input-wrap">
+                            <span class="icon-left">🔄</span>
+                            <input type="text" id="captchaInput" placeholder="输入验证码" maxlength="4" />
+                        </div>
+                        <div class="captcha-box" id="captchaBox" title="点击刷新验证码"></div>
+                    </div>
+                    <div class="captcha-hint">点击验证码图片可刷新</div>
+                </div>
+
+                <!-- 登录按钮 -->
+                <button type="submit" class="btn-login">登 录</button>
+
+                <!-- 错误提示 -->
+                <div class="error-msg" id="errorMsg"></div>
+            </form>
+
+            <div class="footer">
+                &copy; 2025 航材租赁系统 v1.0
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

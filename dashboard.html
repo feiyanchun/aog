@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>航材租赁系统 - 功能列表</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-body">
+
+    <!-- ===== 顶部导航 ===== -->
+    <header class="dash-header">
+        <div class="dash-header-inner">
+            <div class="dash-logo">
+                <span>✈️</span>
+                <h2>航材租赁系统</h2>
+            </div>
+            <div class="dash-user">
+                <span class="dash-user-icon">👤</span>
+                <span id="displayUser">用户</span>
+                <a href="index.html" class="dash-logout">退出</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== 主内容 ===== -->
+    <main class="dash-main">
+        <section class="dash-welcome">
+            <h1>欢迎回来</h1>
+            <p>请选择您要操作的功能</p>
+        </section>
+
+        <div class="func-grid">
+            <!-- 功能1: 合同创建 -->
+            <a href="contract-create.html" class="func-card">
+                <div class="func-icon">📄</div>
+                <h3>合同创建</h3>
+                <p>创建新的租赁合同</p>
+                <span class="func-arrow">→</span>
+            </a>
+
+            <!-- 功能2: 合同审批 -->
+            <a href="contract-approve.html" class="func-card">
+                <div class="func-icon">✅</div>
+                <h3>合同审批</h3>
+                <p>审批待处理的租赁合同</p>
+                <span class="func-arrow">→</span>
+            </a>
+
+            <!-- 功能3: 异常信息创建 -->
+            <a href="anomaly-create.html" class="func-card">
+                <div class="func-icon">⚠️</div>
+                <h3>异常信息创建</h3>
+                <p>记录航材异常信息</p>
+                <span class="func-arrow">→</span>
+            </a>
+
+            <!-- 功能4: 合同查询 -->
+            <a href="contract-query.html" class="func-card">
+                <div class="func-icon">🔍</div>
+                <h3>合同查询</h3>
+                <p>查询租赁合同信息</p>
+                <span class="func-arrow">→</span>
+            </a>
+        </div>
+    </main>
+
+    <!-- ===== 底部 ===== -->
+    <footer class="dash-footer">
+        &copy; 2025 航材租赁系统 v1.0
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

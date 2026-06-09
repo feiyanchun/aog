@@ -1,0 +1,957 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>合同创建 - 航材租赁系统</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="sub-body contract-body">
+    <header class="dash-header">
+      <div class="dash-header-inner">
+        <div class="dash-logo">
+          <span>✈️</span>
+          <h2>航材租赁系统</h2>
+        </div>
+        <a href="dashboard.html" class="dash-back">← 返回功能列表</a>
+      </div>
+    </header>
+
+    <main class="contract-main">
+      <!-- 页面标题 -->
+      <div class="contract-page-title">
+        <h1>📄 合同创建</h1>
+      </div>
+
+      <!-- ===== 抬头信息（可折叠） ===== -->
+      <section class="contract-section header-section">
+        <div
+          class="section-title collapsible-header"
+          onclick="toggleHeader(this)"
+        >
+          <span class="section-icon">📋</span>
+          <h2>抬头信息</h2>
+          <span class="collapse-arrow">▼</span>
+        </div>
+        <div class="collapse-body" id="headerBody">
+          <div class="form-row">
+            <!-- 合同类型 -->
+            <div class="form-field">
+              <label for="contractType"
+                >合同类型 <span class="required">*</span></label
+              >
+              <select id="contractType">
+                <option value="">请选择合同类型</option>
+                <option value="国内租赁" selected>国内租赁</option>
+                <option value="国际租赁">国际租赁</option>
+                <option value="国内价拨">国内价拨</option>
+                <option value="国际价拨">国际价拨</option>
+              </select>
+            </div>
+            <!-- 合同编号 -->
+            <div class="form-field">
+              <label for="contractNo">合同编号</label>
+              <input type="text" id="contractNo" placeholder="" readonly />
+            </div>
+            <!-- 创建日期 -->
+            <div class="form-field">
+              <label for="createDate"
+                >创建日期 <span class="required">*</span></label
+              >
+              <input type="date" id="createDate" readonly />
+            </div>
+
+            <!-- 件号 -->
+            <div class="form-field">
+              <label for="partNo">件号 <span class="required">*</span></label>
+              <input
+                type="text"
+                id="partNo"
+                value="04-20004-0020"
+                placeholder=""
+              />
+            </div>
+            <!-- 件号描述 -->
+            <div class="form-field">
+              <label for="partDesc">件号描述 <span>*</span></label>
+              <input
+                type="text"
+                id="partDesc"
+                placeholder=""
+                value="电缆"
+                readonly
+              />
+            </div>
+            <!-- 序号 -->
+            <div class="form-field">
+              <label for="serialNo">序号</label>
+              <input type="text" id="serialNo" placeholder="" value="电缆" />
+            </div>
+
+            <!-- 业务员 -->
+            <div class="form-field">
+              <label for="salesman">业务员</label>
+              <input type="text" id="salesman" placeholder="" value="张利楠" />
+            </div>
+            <!-- 机型 -->
+            <div class="form-field">
+              <label for="aircraftModel">机型</label>
+              <input
+                type="text"
+                id="aircraftModel"
+                placeholder=""
+                value="A320"
+              />
+            </div>
+            <!-- 基本单位 -->
+            <div class="form-field">
+              <label for="baseUnit">基本单位</label>
+              <input type="text" id="baseUnit" placeholder="" value="EA" />
+            </div>
+
+            <!-- 数量 -->
+            <div class="form-field">
+              <label for="quantity">数量</label>
+              <input type="text" id="quantity" placeholder="" value="1.000" />
+            </div>
+            <!-- 发动机型号 -->
+            <div class="form-field">
+              <label for="engineModel">发动机型号</label>
+              <input type="text" id="engineModel" placeholder="" />
+            </div>
+            <!-- 部件状态 -->
+            <div class="form-field">
+              <label for="partStatus">部件状态</label>
+              <input type="text" id="partStatus" placeholder="" value="全新" />
+            </div>
+
+            <!-- 播音现价 -->
+            <div class="form-field">
+              <label for="boeingPrice">播音现价</label>
+              <input
+                type="number"
+                id="boeingPrice"
+                step="0.001"
+                placeholder=""
+              />
+            </div>
+            <!-- 其他价格 -->
+            <div class="form-field">
+              <label for="otherPrice">其他价格</label>
+              <input
+                type="number"
+                id="otherPrice"
+                step="0.001"
+                placeholder=""
+              />
+            </div>
+            <!-- 空客现价 -->
+            <div class="form-field">
+              <label for="airbusPrice">空客现价</label>
+              <input
+                type="number"
+                id="airbusPrice"
+                step="0.001"
+                placeholder=""
+                value="749.000"
+              />
+            </div>
+
+            <!-- 货币 -->
+            <div class="form-field">
+              <label for="currency">货币</label>
+              <input type="text" id="currency" placeholder="" value="RMB" />
+            </div>
+            <!-- 合同日期 -->
+            <div class="form-field">
+              <label for="contractDate"
+                >合同日期 <span class="required">*</span></label
+              >
+              <input type="date" id="contractDate" />
+            </div>
+            <!-- 部别 -->
+            <div class="form-field">
+              <label for="department">部别</label>
+              <select id="department">
+                <option value="">请选择部别</option>
+                <option value="业务部" selected>业务部</option>
+                <option value="发展部">发展部</option>
+              </select>
+            </div>
+
+            <!-- 证件类型 -->
+            <div class="form-field">
+              <label for="certType">证件类型</label>
+              <select id="certType">
+                <option value="">请选择证件类型</option>
+                <option value="FAA" selected>FAA</option>
+                <option value="CAA">CAA</option>
+                <option value="FAA+CAA">FAA+CAA</option>
+                <option value="EASA">EASA</option>
+              </select>
+            </div>
+
+            <!-- 备注（跨三列） -->
+            <div class="form-field full-row">
+              <label for="remarks">备注</label>
+              <textarea id="remarks" rows="3" placeholder=""></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Tab：供方信息 / 需方信息 ===== -->
+      <section class="contract-section tab-section">
+        <div class="tab-bar">
+          <button class="tab-btn active" data-tab="demander">需方信息</button>
+          <button class="tab-btn" data-tab="supplier">供方信息</button>
+        </div>
+        <div class="tab-content">
+          <!-- 供方信息 -->
+          <div class="tab-panel" id="panel-supplier">
+            <div class="form-row">
+              <!-- 公司代码 -->
+              <div class="form-field">
+                <label for="companyCode"
+                  >公司代码 <span class="required">*</span></label
+                >
+                <input
+                  type="text"
+                  id="companyCode"
+                  placeholder=""
+                  value="1000"
+                />
+              </div>
+              <!-- 供方客户代码 -->
+              <div class="form-field">
+                <label for="supplierCustCode"
+                  >供方客户代码 <span class="required">*</span></label
+                >
+                <input
+                  type="text"
+                  id="supplierCustCode"
+                  placeholder=""
+                  value="ZHCLD"
+                />
+              </div>
+              <!-- 供方客户号 -->
+              <div class="form-field">
+                <label for="supplierCustNo">供方客户号</label>
+                <input
+                  type="text"
+                  id="supplierCustNo"
+                  placeholder=""
+                  value="200000065"
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <!-- 实际供方代码 -->
+              <div class="form-field">
+                <label for="actualSupplierCode">实际供方代码</label>
+                <input
+                  type="text"
+                  id="actualSupplierCode"
+                  placeholder=""
+                  value="ZHCLD"
+                />
+              </div>
+              <!-- 供方合同号 -->
+              <div class="form-field">
+                <label for="supplierContractNo">供方合同号</label>
+                <input type="text" id="supplierContractNo" placeholder="" />
+              </div>
+              <!-- 发运主体 -->
+              <div class="form-field">
+                <label for="shipmentEntity">发运主体</label>
+                <input type="text" id="shipmentEntity" placeholder="" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <!-- 供方经办人 -->
+              <div class="form-field">
+                <label for="supplierAgent">供方经办人</label>
+                <input
+                  type="text"
+                  id="supplierAgent"
+                  placeholder=""
+                  value="卢玉鹏"
+                />
+              </div>
+              <!-- 供方决策人 -->
+              <div class="form-field">
+                <label for="supplierDecisionMaker">供方决策人</label>
+                <input type="text" id="supplierDecisionMaker" placeholder="" />
+              </div>
+              <!-- 供方件号 -->
+              <div class="form-field">
+                <label for="supplierPartNo">供方件号</label>
+                <input type="text" id="supplierPartNo" placeholder="" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <!-- 供方暂估价 -->
+              <div class="form-field">
+                <label for="supplierEstPrice">供方暂估价</label>
+                <input
+                  type="number"
+                  id="supplierEstPrice"
+                  step="0.001"
+                  placeholder=""
+                />
+              </div>
+              <!-- 预估出租金 -->
+              <div class="form-field">
+                <label for="estRent">预估出租金</label>
+                <input type="number" id="estRent" step="0.001" placeholder="" />
+              </div>
+              <!-- 供方确认价 -->
+              <div class="form-field">
+                <label for="supplierConfirmedPrice">供方确认价</label>
+                <input
+                  type="number"
+                  id="supplierConfirmedPrice"
+                  step="0.001"
+                  placeholder=""
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <!-- 应付租金 -->
+              <div class="form-field">
+                <label for="payableRent">应付租金</label>
+                <input
+                  type="number"
+                  id="payableRent"
+                  step="0.001"
+                  placeholder=""
+                />
+              </div>
+              <!-- 应付其他费用 -->
+              <div class="form-field">
+                <label for="payableOtherFee">应付其他费用</label>
+                <input
+                  type="number"
+                  id="payableOtherFee"
+                  step="0.001"
+                  placeholder=""
+                />
+              </div>
+              <!-- 应付总额 -->
+              <div class="form-field">
+                <label for="payableTotal">应付总额</label>
+                <input
+                  type="number"
+                  id="payableTotal"
+                  step="0.001"
+                  placeholder=""
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <!-- 结算价 -->
+              <div class="form-field">
+                <label for="settlementPrice">结算价</label>
+                <input
+                  type="number"
+                  id="settlementPrice"
+                  step="0.001"
+                  placeholder=""
+                />
+              </div>
+              <!-- 送修费用 -->
+              <div class="form-field">
+                <label for="repairCost">送修费用</label>
+                <input
+                  type="number"
+                  id="repairCost"
+                  step="0.001"
+                  placeholder=""
+                />
+              </div>
+              <!-- 租赁系数 -->
+              <div class="form-field">
+                <label for="leaseFactor">租赁系数</label>
+                <input
+                  type="number"
+                  id="leaseFactor"
+                  step="0.0001"
+                  placeholder=""
+                  value="1.1000"
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <!-- 出租开始日期 -->
+              <div class="form-field">
+                <label for="rentStartDate">出租开始日期</label>
+                <input type="date" id="rentStartDate" value="2026/06/06" />
+              </div>
+              <!-- 出租结束日期 -->
+              <div class="form-field">
+                <label for="rentEndDate">出租结束日期</label>
+                <input type="date" id="rentEndDate" />
+              </div>
+              <!-- 出租天数 -->
+              <div class="form-field">
+                <label for="rentDays">出租天数</label>
+                <input type="number" id="rentDays" step="1" readonly />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <!-- 供方金额不计 -->
+              <div class="form-field form-field-checkbox">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="supplierAmountExcluded" />
+                  <span class="checkbox-custom"></span>
+                  <span class="checkbox-text">供方金额不计</span>
+                </label>
+              </div>
+              <!-- 供方被摊销 -->
+              <div class="form-field form-field-checkbox">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="supplierAmortized" />
+                  <span class="checkbox-custom"></span>
+                  <span class="checkbox-text">供方被摊销</span>
+                </label>
+              </div>
+              <!-- 币种 -->
+              <div class="form-field">
+                <label for="currencyType">币种</label>
+                <input
+                  type="text"
+                  id="currencyType"
+                  placeholder=""
+                  value="RMB"
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <!-- 供方报价提交日期 -->
+              <div class="form-field">
+                <label for="quoteSubmitDate">供方报价提交日期</label>
+                <input type="date" id="quoteSubmitDate" />
+              </div>
+              <!-- 供方状态信息 -->
+              <div class="form-field">
+                <label for="supplierStatus">供方状态信息</label>
+                <select id="supplierStatus" disabled>
+                  <option value="待主管审核">待主管审核</option>
+                  <option value="待财务审核" selected>待财务审核</option>
+                  <option value="审核通过">审核通过</option>
+                </select>
+              </div>
+              <!-- 系数类型 -->
+              <div class="form-field">
+                <label for="factorType">系数类型</label>
+                <select id="factorType">
+                  <option value="国内租赁系数" selected>国内租赁系数</option>
+                  <option value="国际租赁系数">国际租赁系数</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <!-- 供方报价备注（占两列） -->
+              <div class="form-field" style="grid-column: span 2">
+                <label for="supplierQuoteRemark">供方报价备注</label>
+                <input type="text" id="supplierQuoteRemark" placeholder="" />
+              </div>
+              <!-- 空位保持布局 -->
+              <div class="form-field"></div>
+            </div>
+          </div>
+          <!-- 需方信息 -->
+          <div class="tab-panel active" id="panel-demander">
+            <div class="form-row">
+              <!-- 公司代码 -->
+              <div class="form-field">
+                <label for="demCompanyCode"
+                  >公司代码 <span class="required">*</span></label
+                >
+                <input
+                  type="text"
+                  id="demCompanyCode"
+                  placeholder=""
+                  value="1000"
+                />
+              </div>
+              <!-- 需方客户代码 -->
+              <div class="form-field">
+                <label for="demCustCode"
+                  >需方客户代码 <span class="required">*</span></label
+                >
+                <input type="text" id="demCustCode" placeholder="" value="OK" />
+              </div>
+              <!-- 需方客户号 -->
+              <div class="form-field">
+                <label for="demCustNo">需方客户号</label>
+                <input
+                  type="text"
+                  id="demCustNo"
+                  placeholder=""
+                  value="100000000"
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <!-- 需方合同号 -->
+              <div class="form-field">
+                <label for="demContractNo">需方合同号</label>
+                <input
+                  type="text"
+                  id="demContractNo"
+                  placeholder=""
+                  value="26OKJR241"
+                />
+              </div>
+              <!-- 报价收件人 -->
+              <div class="form-field">
+                <label for="quoteRecipient">报价收件人</label>
+                <input type="text" id="quoteRecipient" placeholder="" />
+              </div>
+              <!-- 需方经办人 -->
+              <div class="form-field">
+                <label for="demAgent">需方经办人</label>
+                <input
+                  type="text"
+                  id="demAgent"
+                  placeholder=""
+                  value="管理员"
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <!-- 需方决策人 -->
+              <div class="form-field">
+                <label for="demDecisionMaker">需方决策人</label>
+                <input type="text" id="demDecisionMaker" placeholder="" />
+              </div>
+              <!-- 需方暂估价 -->
+              <div class="form-field">
+                <label for="demEstPrice">需方暂估价</label>
+                <input
+                  type="number"
+                  id="demEstPrice"
+                  step="0.001"
+                  placeholder=""
+                  value="33.00"
+                />
+              </div>
+              <!-- 预估承租金 -->
+              <div class="form-field">
+                <label for="estRental">预估承租金</label>
+                <input
+                  type="number"
+                  id="estRental"
+                  step="0.001"
+                  placeholder=""
+                  value="1,650.00"
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <!-- 需方确认价 -->
+              <div class="form-field">
+                <label for="demConfirmedPrice">需方确认价</label>
+                <input
+                  type="number"
+                  id="demConfirmedPrice"
+                  step="0.001"
+                  placeholder=""
+                  value="33.00"
+                />
+              </div>
+              <!-- 应收租金 -->
+              <div class="form-field">
+                <label for="receivableRent">应收租金</label>
+                <input
+                  type="number"
+                  id="receivableRent"
+                  step="0.001"
+                  placeholder=""
+                  value="1,650.00"
+                />
+              </div>
+              <!-- 应收其他费用 -->
+              <div class="form-field">
+                <label for="receivableOtherFee">应收其他费用</label>
+                <input
+                  type="number"
+                  id="receivableOtherFee"
+                  step="0.001"
+                  placeholder=""
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <!-- 应收总额 -->
+              <div class="form-field">
+                <label for="receivableTotal">应收总额</label>
+                <input
+                  type="number"
+                  id="receivableTotal"
+                  step="0.001"
+                  placeholder=""
+                  value="1,650.00"
+                />
+              </div>
+              <!-- 承租开始日期 -->
+              <div class="form-field">
+                <label for="leaseStartDate">承租开始日期</label>
+                <input type="date" id="leaseStartDate" value="2026/06/05" />
+              </div>
+              <!-- 承租结束日期 -->
+              <div class="form-field">
+                <label for="leaseEndDate">承租结束日期</label>
+                <input type="date" id="leaseEndDate" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <!-- 承租天数 -->
+              <div class="form-field">
+                <label for="leaseDays">承租天数</label>
+                <input type="number" id="leaseDays" step="1" readonly />
+              </div>
+              <!-- 报价单备注 -->
+              <div class="form-field">
+                <label for="quoteRemark">报价单备注</label>
+                <input type="text" id="quoteRemark" placeholder="" />
+              </div>
+              <!-- 报价公式 -->
+              <div class="form-field">
+                <label for="quoteFormula">报价公式</label>
+                <input
+                  type="text"
+                  id="quoteFormula"
+                  placeholder=""
+                  value="供报￥30*1.1*50"
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <!-- 需方状态信息 -->
+              <div class="form-field">
+                <label for="demStatus">需方状态信息</label>
+                <select id="demStatus">
+                  <option value="待主管审核">待主管审核</option>
+                  <option value="可报价" selected>可报价</option>
+                  <option value="待财务审核">待财务审核</option>
+                  <option value="审核通过">审核通过</option>
+                </select>
+              </div>
+              <!-- 系数类型 -->
+              <div class="form-field">
+                <label for="demFactorType">系数类型</label>
+                <select id="demFactorType">
+                  <option value="国内租赁系数" selected>国内租赁系数</option>
+                  <option value="国际租赁系数">国际租赁系数</option>
+                </select>
+              </div>
+              <!-- 送修费用 -->
+              <div class="form-field">
+                <label for="demRepairCost">送修费用</label>
+                <input type="text" id="demRepairCost" placeholder="" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <!-- 租赁系数 -->
+              <div class="form-field">
+                <label for="demLeaseFactor">租赁系数</label>
+                <input
+                  type="number"
+                  id="demLeaseFactor"
+                  step="0.0001"
+                  placeholder=""
+                  value="1.1000"
+                />
+              </div>
+              <!-- 币种 -->
+              <div class="form-field">
+                <label for="demCurrency">币种</label>
+                <input
+                  type="text"
+                  id="demCurrency"
+                  placeholder=""
+                  value="RMB"
+                />
+              </div>
+              <!-- 发运运费 -->
+              <div class="form-field">
+                <label for="shipFreight">发运运费</label>
+                <input type="text" id="shipFreight" placeholder="" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <!-- 返运运费 -->
+              <div class="form-field">
+                <label for="returnFreight">返运运费</label>
+                <input type="text" id="returnFreight" placeholder="" />
+              </div>
+              <div class="form-field"></div>
+              <div class="form-field"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 底部操作栏 ===== -->
+      <div class="contract-actions">
+        <button class="btn btn-secondary" onclick="history.back()">取消</button>
+        <button class="btn btn-primary" id="saveBtn" onclick="saveContract()">
+          保 存
+        </button>
+        <span
+          id="saveMsg"
+          style="
+            margin-left: 12px;
+            font-size: 14px;
+            font-weight: normal;
+            display: none;
+          "
+        ></span>
+      </div>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script>
+      // ===== 抬头信息折叠切换 =====
+      function toggleHeader(el) {
+        const body = document.getElementById("headerBody");
+        const arrow = el.querySelector(".collapse-arrow");
+        body.classList.toggle("hidden");
+        arrow.classList.toggle("collapsed");
+      }
+
+      // ===== Tab 切换 =====
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          // 切换按钮状态
+          document
+            .querySelectorAll(".tab-btn")
+            .forEach((b) => b.classList.remove("active"));
+          this.classList.add("active");
+          // 切换面板
+          const target = this.dataset.tab;
+          document
+            .querySelectorAll(".tab-panel")
+            .forEach((p) => p.classList.remove("active"));
+          document.getElementById("panel-" + target).classList.add("active");
+        });
+      });
+
+      // ===== 初始化日期 =====
+      const today = new Date().toISOString().split("T")[0];
+      document.getElementById("createDate").value = today;
+      document.getElementById("contractDate").value = today;
+
+      // ===== 出租天数自动计算 =====
+      function calcRentDays() {
+        const startDate = document.getElementById("rentStartDate").value;
+        const endDate = document.getElementById("rentEndDate").value;
+        if (startDate && endDate) {
+          const start = new Date(startDate);
+          const end = new Date(endDate);
+          const diffTime = end.getTime() - start.getTime();
+          const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24)) + 1;
+          document.getElementById("rentDays").value =
+            diffDays >= 0 ? diffDays : "";
+        } else {
+          document.getElementById("rentDays").value = "";
+        }
+      }
+      document
+        .getElementById("rentStartDate")
+        .addEventListener("change", calcRentDays);
+      document
+        .getElementById("rentEndDate")
+        .addEventListener("change", calcRentDays);
+
+      // ===== 承租天数自动计算 =====
+      function calcLeaseDays() {
+        const startDate = document.getElementById("leaseStartDate").value;
+        const endDate = document.getElementById("leaseEndDate").value;
+        if (startDate && endDate) {
+          const start = new Date(startDate);
+          const end = new Date(endDate);
+          const diffTime = end.getTime() - start.getTime();
+          const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24)) + 1;
+          document.getElementById("leaseDays").value =
+            diffDays >= 0 ? diffDays : "";
+        } else {
+          document.getElementById("leaseDays").value = "";
+        }
+      }
+      document
+        .getElementById("leaseStartDate")
+        .addEventListener("change", calcLeaseDays);
+      document
+        .getElementById("leaseEndDate")
+        .addEventListener("change", calcLeaseDays);
+
+      // ===== 页面加载时预获取合同编号 =====
+      fetch("http://127.0.0.1:3000/api/contract/nextNo")
+        .then((r) => r.json())
+        .then((data) => {
+          if (data.success) {
+            document.getElementById("contractNo").value = data.contractNo;
+          }
+        })
+        .catch(() => {});
+
+      // ===== 保存合同 =====
+      function saveContract() {
+        const btn = document.getElementById("saveBtn");
+        const msgEl = document.getElementById("saveMsg");
+
+        // 禁用按钮防止重复点击
+        btn.disabled = true;
+        btn.textContent = "保存中...";
+        msgEl.style.display = "none";
+
+        // 收集抬头信息
+        const data = {
+          // 合同抬头 - zzlt008
+          contractType: document.getElementById("contractType").value,
+          contractNo: document.getElementById("contractNo").value,
+          createDate: document.getElementById("createDate").value,
+          companyCode: document.getElementById("companyCode").value,
+          contractDate: document.getElementById("contractDate").value,
+          department: document.getElementById("department").value,
+          salesman: document.getElementById("salesman").value,
+          partNo: document.getElementById("partNo").value,
+          partDesc: document.getElementById("partDesc").value,
+          serialNo: document.getElementById("serialNo").value,
+          quantity: document.getElementById("quantity").value,
+          baseUnit: document.getElementById("baseUnit").value,
+          engineModel: document.getElementById("engineModel").value,
+          partStatus: document.getElementById("partStatus").value,
+          certType: document.getElementById("certType").value,
+          boeingPrice: document.getElementById("boeingPrice").value,
+          otherPrice: document.getElementById("otherPrice").value,
+          airbusPrice: document.getElementById("airbusPrice").value,
+          currency: document.getElementById("currency").value,
+          remarks: document.getElementById("remarks").value,
+
+          // 供方信息 - zzlt010
+          supplierCustCode: document.getElementById("supplierCustCode").value,
+          supplierCustNo: document.getElementById("supplierCustNo").value,
+          actualSupplierCode:
+            document.getElementById("actualSupplierCode").value,
+          supplierContractNo:
+            document.getElementById("supplierContractNo").value,
+          shipmentEntity: document.getElementById("shipmentEntity").value,
+          supplierAgent: document.getElementById("supplierAgent").value,
+          supplierDecisionMaker: document.getElementById(
+            "supplierDecisionMaker",
+          ).value,
+          supplierPartNo: document.getElementById("supplierPartNo").value,
+          supplierEstPrice: document.getElementById("supplierEstPrice").value,
+          estRent: document.getElementById("estRent").value,
+          supplierConfirmedPrice: document.getElementById(
+            "supplierConfirmedPrice",
+          ).value,
+          payableRent: document.getElementById("payableRent").value,
+          payableOtherFee: document.getElementById("payableOtherFee").value,
+          payableTotal: document.getElementById("payableTotal").value,
+          settlementPrice: document.getElementById("settlementPrice").value,
+          repairCost: document.getElementById("repairCost").value,
+          leaseFactor: document.getElementById("leaseFactor").value,
+          rentStartDate: document.getElementById("rentStartDate").value,
+          rentEndDate: document.getElementById("rentEndDate").value,
+          rentDays: document.getElementById("rentDays").value,
+          supplierAmountExcluded: document.getElementById(
+            "supplierAmountExcluded",
+          ).checked,
+          supplierAmortized:
+            document.getElementById("supplierAmortized").checked,
+          currencyType: document.getElementById("currencyType").value,
+          factorType: document.getElementById("factorType").value,
+          quoteSubmitDate: document.getElementById("quoteSubmitDate").value,
+          supplierStatus: document.getElementById("supplierStatus").value,
+          supplierQuoteRemark: document.getElementById("supplierQuoteRemark")
+            .value,
+
+          // 需方信息 - zzlt009
+          demCompanyCode: document.getElementById("demCompanyCode").value,
+          demCustCode: document.getElementById("demCustCode").value,
+          demCustNo: document.getElementById("demCustNo").value,
+          demContractNo: document.getElementById("demContractNo").value,
+          quoteRecipient: document.getElementById("quoteRecipient").value,
+          demAgent: document.getElementById("demAgent").value,
+          demDecisionMaker: document.getElementById("demDecisionMaker").value,
+          demEstPrice: document.getElementById("demEstPrice").value,
+          estRental: document.getElementById("estRental").value,
+          demConfirmedPrice: document.getElementById("demConfirmedPrice").value,
+          receivableRent: document.getElementById("receivableRent").value,
+          receivableOtherFee:
+            document.getElementById("receivableOtherFee").value,
+          receivableTotal: document.getElementById("receivableTotal").value,
+          leaseStartDate: document.getElementById("leaseStartDate").value,
+          leaseEndDate: document.getElementById("leaseEndDate").value,
+          leaseDays: document.getElementById("leaseDays").value,
+          demStatus: document.getElementById("demStatus").value,
+          demFactorType: document.getElementById("demFactorType").value,
+          demRepairCost: document.getElementById("demRepairCost").value,
+          demLeaseFactor: document.getElementById("demLeaseFactor").value,
+          demCurrency: document.getElementById("demCurrency").value,
+          shipFreight: document.getElementById("shipFreight").value,
+          returnFreight: document.getElementById("returnFreight").value,
+          quoteRemark: document.getElementById("quoteRemark").value,
+          quoteFormula: document.getElementById("quoteFormula").value,
+        };
+
+        // 发送请求
+        fetch("http://127.0.0.1:3000/api/contract/save", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        })
+          .then((r) => r.json())
+          .then((result) => {
+            btn.disabled = false;
+            btn.textContent = "保 存";
+            msgEl.style.display = "inline";
+
+            if (result.success) {
+              msgEl.style.color = "green";
+              msgEl.textContent =
+                "✅ 合同 " + result.contractNo + " 保存成功！";
+              // 更新合同编号
+              document.getElementById("contractNo").value = result.contractNo;
+              // 禁用保存按钮（防止重复保存）
+              btn.disabled = true;
+              btn.style.opacity = "0.6";
+            } else {
+              msgEl.style.color = "red";
+              msgEl.textContent = "❌ " + (result.message || "保存失败");
+            }
+          })
+          .catch((err) => {
+            btn.disabled = false;
+            btn.textContent = "保 存";
+            msgEl.style.display = "inline";
+            msgEl.style.color = "red";
+            msgEl.textContent = "❌ 网络错误，请检查后端服务是否启动";
+            console.error("保存失败:", err);
+          });
+      }
+    </script>
+  </body>
+</html>

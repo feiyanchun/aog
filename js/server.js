@@ -501,37 +501,70 @@ app.get("/api/contract/query", (req, res) => {
 
 // ============================================================
 //  GET /api/contract/approve  - 合同审批列表
-//  条件：需方状态不是"待主管审核"且不是"待财务审核"
-//        或者供方状态不是"审核通过"
+//  参数 type=buyer  ：需方审核，从 zzlt009 取数
+//  参数 type=supplier：供方审核，从 zzlt010 取数
 // ============================================================
 app.get("/api/contract/approve", (req, res) => {
-  const sql = `
-    SELECT
-        a.ZHTNO,
-        a.MATNR,
-        a.MAKTX,
-        a.ZZJTYP,
-        a.ZHTDAT,
-        a.SERNR,
-        a.MENGE,
-        a.ZHTYP,
-        c.LIFNR,
-        c.ZGFHT,
-        c.ZGFSTA,
-        b.KUNNR,
-        b.ZXFHT,
-        b.ZXFZGJ,
-        b.ZXFQRJ,
-        b.ZYGZJ,
-        b.ZZEJ,
-        b.ZXFDATS,
-        b.ZXFSTA
-    FROM zzlt008 a
-    LEFT JOIN zzlt009 b ON a.ZHTNO = b.ZHTNO
-    LEFT JOIN zzlt010 c ON a.ZHTNO = c.ZHTNO
-    WHERE (b.ZXFSTA NOT IN ('可报价', '审核通过') OR c.ZGFSTA NOT IN ('审核通过','') )
-    ORDER BY a.ZHTNO DESC
-  `;
+  const type = req.query.type || "buyer"; // 默认需方审核
+
+  let sql;
+  if (type === "supplier") {
+    // 供方审核：只看 zzlt010 供方信息
+    sql = `
+      SELECT
+          a.ZHTNO,
+          a.MATNR,
+          a.MAKTX,
+          a.ZZJTYP,
+          a.ZHTDAT,
+          a.SERNR,
+          a.MENGE,
+          a.ZHTYP,
+          c.LIFNR,
+          c.ZGFHT,
+          c.ZGFSTA,
+          '' AS KUNNR,
+          '' AS ZXFHT,
+          0 AS ZXFZGJ,
+          0 AS ZXFQRJ,
+          0 AS ZYGZJ,
+          0 AS ZZEJ,
+          '' AS ZXFDATS,
+          '' AS ZXFSTA
+      FROM zzlt008 a
+      LEFT JOIN zzlt010 c ON a.ZHTNO = c.ZHTNO
+      WHERE (c.ZGFSTA NOT IN ('审核通过',''))
+      ORDER BY a.ZHTNO DESC
+    `;
+  } else {
+    // 需方审核（默认）：只看 zzlt009 需方信息
+    sql = `
+      SELECT
+          a.ZHTNO,
+          a.MATNR,
+          a.MAKTX,
+          a.ZZJTYP,
+          a.ZHTDAT,
+          a.SERNR,
+          a.MENGE,
+          a.ZHTYP,
+          '' AS LIFNR,
+          '' AS ZGFHT,
+          '' AS ZGFSTA,
+          b.KUNNR,
+          b.ZXFHT,
+          b.ZXFZGJ,
+          b.ZXFQRJ,
+          b.ZYGZJ,
+          b.ZZEJ,
+          b.ZXFDATS,
+          b.ZXFSTA
+      FROM zzlt008 a
+      LEFT JOIN zzlt009 b ON a.ZHTNO = b.ZHTNO
+      WHERE (b.ZXFSTA IS NULL OR b.ZXFSTA NOT IN ('可报价', '审核通过'))
+      ORDER BY a.ZHTNO DESC
+    `;
+  }
 
   db.query(sql, (err, results) => {
     if (err) {
@@ -548,6 +581,106 @@ app.get("/api/contract/approve", (req, res) => {
       });
     }
     res.json({ success: true, data: results });
+  });
+});
+
+// ============================================================
+//  POST /api/contract/approve  - 合同审批（通过/驳回）
+//  参数 type=buyer  ：需方审核，更新 zzlt009 的 ZXFSTA
+//  参数 type=supplier：供方审核，更新 zzlt010 的 ZGFSTA
+//  请求体: { type, action, contracts: [合同编号数组] }
+// ============================================================
+app.post("/api/contract/approve", (req, res) => {
+  const { type, action, contracts } = req.body;
+
+  // ===== 参数校验 =====
+  if (
+    !type ||
+    !action ||
+    !contracts ||
+    !Array.isArray(contracts) ||
+    contracts.length === 0
+  ) {
+    return res.json({
+      success: false,
+      message: "参数错误：type、action 和 contracts 不能为空",
+    });
+  }
+
+  if (type !== "buyer" && type !== "supplier") {
+    return res.json({
+      success: false,
+      message: "审批类型错误，仅支持 buyer(需方) 或 supplier(供方)",
+    });
+  }
+
+  if (action !== "approve" && action !== "reject") {
+    return res.json({
+      success: false,
+      message: "操作类型错误，仅支持 approve(通过) 或 reject(驳回)",
+    });
+  }
+
+  // ===== 机型和状态码映射 =====
+  // ZXFSTA: 1=待主管审核, 2=可报价, 3=待财务审核, 4=审核通过
+  // ZGFSTA: 1=待主管审核, 2=待财务审核, 3=审核通过
+
+  let table, field;
+
+  if (type === "buyer") {
+    table = "zzlt009";
+    field = "ZXFSTA";
+  } else {
+    table = "zzlt010";
+    field = "ZGFSTA";
+  }
+
+  // 构建 CASE WHEN 语句
+  let caseWhen;
+  if (action === "approve") {
+    // 通过：状态向前流转
+    if (type === "buyer") {
+      // 待主管审核(1) → 待财务审核(3), 待财务审核(3) → 审核通过(4)
+      caseWhen = `CASE WHEN ${field} = '待主管审核' THEN '3' WHEN ${field} = '待财务审核' THEN '审核通过' ELSE ${field} END`;
+    } else {
+      // 待主管审核(1) → 待财务审核(2), 待财务审核(2) → 审核通过(3)
+      caseWhen = `CASE WHEN ${field} = '待主管审核' THEN '待财务审核' WHEN ${field} = '待财务审核' THEN '审核通过' ELSE ${field} END`;
+    }
+  } else {
+    // 驳回：状态向后回退
+    if (type === "buyer") {
+      // 待财务审核(3) → 待主管审核(1), 审核通过(4) → 待财务审核(3)
+      caseWhen = `CASE WHEN ${field} = '待财务审核' THEN '待主管审核' WHEN ${field} = '审核通过' THEN '待财务审核' ELSE ${field} END`;
+    } else {
+      // 待财务审核(2) → 待主管审核(1), 审核通过(3) → 待财务审核(2)
+      caseWhen = `CASE WHEN ${field} = '待财务审核' THEN '待主管审核' WHEN ${field} = '审核通过' THEN '待财务审核' ELSE ${field} END`;
+    }
+  }
+
+  const placeholders = contracts.map(() => "?").join(",");
+  const sql = `UPDATE ${table} SET ${field} = ${caseWhen} WHERE ZHTNO IN (${placeholders})`;
+
+  db.query(sql, contracts, (err, result) => {
+    if (err) {
+      console.error("合同审批SQL错误:", err.code, err.errno, err.sqlMessage);
+      return res.json({
+        success: false,
+        message: "审批操作失败: " + err.message,
+        affectedRows: 0,
+      });
+    }
+
+    const actionLabel = action === "approve" ? "通过" : "驳回";
+    const typeLabel = type === "buyer" ? "需方" : "供方";
+    console.log(
+      `✅ 合同${actionLabel}成功，影响 ${result.affectedRows} 条记录（${typeLabel}审核）`,
+    );
+
+    res.json({
+      success: true,
+      message: `${typeLabel}审核${actionLabel}成功`,
+      affectedRows: result.affectedRows,
+    });
   });
 });
 
